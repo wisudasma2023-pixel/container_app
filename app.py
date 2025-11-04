@@ -1,9 +1,10 @@
-import platform, datetime
+from flask import Flask
 
-print("=== Cross Platform App ===")
-print("Sistem Operasi:", platform.system())
-print("Versi Python:", platform.python_version())
-print("Waktu Sekarang:", datetime.datetime.now())
+app = Flask(__name__)
 
+@app.route('/')
+def hello():
+    return "Hello, Docker!"
 
-print("Update: feature branch berjalan!")
+if __name__ == '__main__':
+    app.run(host='0.0.0.0', port=5000)
